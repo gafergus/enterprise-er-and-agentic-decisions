@@ -1,0 +1,74 @@
+version: 2.0.0
+compiled_by: deterministic-offline-compiler
+domain: healthcare-patient-empi-febrl
+description: Compiled offline from FEBRL profile; zero LLM calls in production.
+blocking:
+  enabled_passes:
+  - name: phonetic_surname_dob_year
+    fields:
+    - surname_soundex
+    - dob_year
+  - name: postcode_prefix_given_phonetic
+    fields:
+    - postcode_prefix
+    - given_soundex
+  - name: ssn_last4_dob_month
+    fields:
+    - ssn_last4
+    - dob_month
+  - name: lsh_name_address
+    fields:
+    - lsh_sig_0
+    - lsh_sig_1
+  max_block_size: 250
+rules:
+  enabled: true
+  auto_match_exact_ssn_and_dob: true
+  hard_veto_ssn_mismatch_with_different_dob: true
+  veto_penalty: -8.0
+  exact_rule_boost: 6.5
+fuzzy:
+  enabled: true
+  weights:
+    given_name: 2.2
+    surname: 2.8
+    address_1: 1.6
+    suburb: 1.0
+    postcode: 1.2
+    date_of_birth: 2.5
+    soc_sec_id: 3.0
+fellegi_sunter:
+  enabled: true
+  prior_match_prob: 0.001
+  fields:
+    given_name:
+      m_prob: 0.88
+      u_prob: 0.015
+      fuzzy_threshold: 0.85
+    surname:
+      m_prob: 0.9
+      u_prob: 0.008
+      fuzzy_threshold: 0.85
+    date_of_birth:
+      m_prob: 0.92
+      u_prob: 0.002
+      fuzzy_threshold: 0.88
+    postcode:
+      m_prob: 0.85
+      u_prob: 0.025
+      fuzzy_threshold: 0.9
+    address_1:
+      m_prob: 0.8
+      u_prob: 0.01
+      fuzzy_threshold: 0.8
+    soc_sec_id:
+      m_prob: 0.93
+      u_prob: 0.0005
+      fuzzy_threshold: 0.9
+thresholds:
+  auto_merge: 0.92
+  gray_zone_low: 0.55
+clustering:
+  prevent_transitive_chain_merges: true
+  min_internal_edge_score: 0.65
+  survivorship_strategy: most_complete_then_frequent
