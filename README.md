@@ -9,11 +9,19 @@
 
 ---
 
-## Live Usage Demo
+## Live Usage Demos
 
-![Enterprise ER Live Usage Demo](assets/demo.gif)
+### 1. Interactive Web Interface (`make serve-web` → `http://127.0.0.1:8000`)
 
-> Full HD recording: [`assets/demo.mp4`](assets/demo.mp4)
+![Enterprise ER Web Interface Demo](assets/web_demo.gif)
+
+> Full HD Web UI recording: [`assets/web_demo.mp4`](assets/web_demo.mp4)
+
+### 2. CLI Evals, Offline Config Compiler & MCP Server (`make eval && make demo-mcp`)
+
+![Enterprise ER CLI & MCP Demo](assets/demo.gif)
+
+> Full HD CLI/MCP recording: [`assets/demo.mp4`](assets/demo.mp4)
 
 ---
 

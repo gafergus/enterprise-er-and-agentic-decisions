@@ -81,6 +81,10 @@ def test_mcp_server_jsonrpc_roundtrip() -> None:
 
 def test_fastapi_single_point_of_access() -> None:
     client = TestClient(app)
+    ui = client.get("/")
+    assert ui.status_code == 200
+    assert "Enterprise Healthcare Entity Resolution Console" in ui.text
+
     r = client.get("/health")
     assert r.status_code == 200
     assert r.json()["llm_calls_in_production"] == 0

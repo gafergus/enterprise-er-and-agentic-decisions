@@ -20,5 +20,7 @@ demo-mcp:
 serve-api:
 	$(PYTHON) -m uvicorn enterprise_er.api:app --host 127.0.0.1 --port 8000
 
+serve-web: serve-api
+
 serve-mcp:
 	$(PYTHON) -m enterprise_er.mcp_server

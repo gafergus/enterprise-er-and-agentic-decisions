@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from enterprise_er.service import EntityResolutionService
+
+_UI_PATH = Path(__file__).with_name("web_ui.html")
 
 
 app = FastAPI(
@@ -43,6 +47,11 @@ class PatientInput(BaseModel):
 class PairInput(BaseModel):
     record_a: PatientInput
     record_b: PatientInput
+
+
+@app.get("/", response_class=HTMLResponse)
+def web_ui() -> HTMLResponse:
+    return HTMLResponse(_UI_PATH.read_text(encoding="utf-8"))
 
 
 @app.get("/health")
