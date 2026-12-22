@@ -131,7 +131,7 @@ Run `make demo-mcp` (see [`src/enterprise_er/mcp_system_demo.py`](src/enterprise
 
 1. **`enterprise-er-and-agentic-decisions`** *(this repo)* — High-throughput non-agentic Healthcare ER + Offline LLM Config Compiler + REST & MCP.
 2. **[`agentic-blueprint`](https://github.com/gafergus/agentic-blueprint)** — Auditable, configurable Agentic B2B Procurement Risk System with Pre-Registered Experimental Evals, Replay, Ablation, `pass^k`, and MCP.
-3. **[`business-problems-to-agents`](https://github.com/gafergus/business-problems-to-agents)** — Architectural playbook, "Boss-Optimized" coding agent harnesses for Antigravity, Claude Code, and Codex, plus starter cookbooks.
+3. **[`business-problems-to-agents`](https://github.com/gafergus/business-problems-to-agents)** — Architectural playbook, production-grade coding agent harnesses for Antigravity, Claude Code, and Codex, plus starter cookbooks.
 
 ---
 
