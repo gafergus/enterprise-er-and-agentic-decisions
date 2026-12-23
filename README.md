@@ -5,6 +5,8 @@
 [![Single Access: REST + MCP](https://img.shields.io/badge/interface-FastAPI_%2B_MCP-purple.svg)](#single-point-of-access-rest-api--mcp-server)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+> **Standalone & General-Purpose Framework:** This repository is a **standalone, domain-agnostic** high-throughput Entity Resolution framework (adaptable to customers, suppliers, SKUs, devices, or patients by editing `config/er_config.yaml`). It has **zero dependency** on any other repository. The public **FEBRL** healthcare patient dataset is bundled **strictly as a reproducible, PHI-free test and benchmark dataset**.
+>
 > **Core Engineering Principle:** Never put an LLM in the hot path of a 100M+ record Entity Resolution pipeline. Use LLMs **offline** to profile data, synthesize hard negatives, and compile a validated production configuration (`er_config.yaml`). Run **production** with deterministic $O(N)$ blocking, vectorized 3-engine scoring (Rules + Fuzzy + Fellegi–Sunter), constrained graph clustering, and expose a **single point of access** via **REST API + MCP Server**.
 
 ---
